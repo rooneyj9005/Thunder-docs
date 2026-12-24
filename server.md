@@ -103,10 +103,29 @@ description: Set up a Thunder server on Linux, Windows, or a Pterodactyl-compati
       <p class="page-lead mb-3">If Java 17 or 21 is missing, the script downloads Temurin 21 automatically before installing the rest of the server.</p>
       <pre class="thunder-code mb-3"><code>Invoke-WebRequest -Uri https://github.com/rooneyj9005/Thunder/releases/latest/download/install.ps1 -OutFile install.ps1
 Invoke-WebRequest -Uri https://github.com/rooneyj9005/Thunder/releases/latest/download/functions.ps1 -OutFile functions.ps1
-.\install.ps1
+powershell -ExecutionPolicy Bypass -File .\install.ps1
 Set-Content -LiteralPath eula.txt -Value "eula=true" -Encoding ASCII
-.\startup.ps1</code></pre>
-      <p class="muted-copy mb-0">That gives you the same general flow as Linux without needing a separate Java install first. Memory behaves the same way, the same 75 per cent default included: <code>.\startup.ps1 -MemoryMiB 8192</code> derives a heap from the total server allocation, while <code>.\startup.ps1 -JvmMemoryMiB 7168</code> pins the heap exactly.</p>
+powershell -ExecutionPolicy Bypass -File .\startup.ps1</code></pre>
+      <p class="muted-copy mb-3">That gives you the same general flow as Linux without needing a separate Java install first. Memory behaves the same way, the same 75 per cent default included: put <code>-MemoryMiB 8192</code> on the end of the startup line to derive a heap from the total server allocation, or <code>-JvmMemoryMiB 7168</code> to pin the heap exactly.</p>
+      <div class="thunder-callout">
+        <p class="mb-0">A fresh Windows 10 or 11 refuses to run PowerShell scripts at all. That setting is yours and these commands leave it alone: <code>powershell -ExecutionPolicy Bypass -File</code> lets that one script run that one time. Without it each of them fails with "running scripts is disabled on this system".</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card thunder-card mb-4">
+    <div class="card-body">
+      <span class="section-eyebrow">Before you paste</span>
+      <h2 class="section-title mb-3">What those commands actually run</h2>
+      <p class="page-lead mb-3">Both standalone routes download a script and run it. It is the easy way, and anyone who takes security seriously will tell you not to do it: you would be running code you have not read, with whatever rights your shell has. For a modpack that is a fair trade as long as you can check what you are getting, here is all of it.</p>
+      <ul class="list-copy mb-3">
+        <li>The install script and the functions file beside it come from the latest Thunder release on GitHub. Both are copied straight out of <a href="{{ site.pack_repo_url }}">the pack repository</a>, where you can read them first. Nothing checks them on the way down beyond HTTPS.</li>
+        <li><code>packwiz-installer-bootstrap</code>, the tool that fetches the pack, comes from its own GitHub release. It is pinned to one version and checked against a hash written into the script.</li>
+        <li>Java is only fetched if the machine has neither 17 nor 21. It is Temurin 21 from Adoptium's GitHub releases, checked against the checksum Adoptium publishes for it.</li>
+        <li>The Forge installer comes from Forge's own Maven, and nothing checks it. It goes on to fetch Minecraft from Mojang and its libraries from a mirror Forge picks, and checks each of those against its own list.</li>
+        <li>The pack comes from <code>packwiz.thunder.john.rooney.scot</code>, which is GitHub Pages under its own domain. The mods come from Modrinth, three of them from CurseForge, and every file is checked against the hash the pack lists for it.</li>
+      </ul>
+      <p class="muted-copy mb-0">To read before you run, leave <code>&amp;&amp; bash install.sh</code> off the end of the Linux command: the two files download and nothing runs until you say so. On Windows, stop after the second line.</p>
     </div>
   </section>
 
@@ -115,7 +134,7 @@ Set-Content -LiteralPath eula.txt -Value "eula=true" -Encoding ASCII
       <span class="section-eyebrow">Keeping up to date</span>
       <h2 class="section-title mb-3">Your server updates when you say so</h2>
       <p class="page-lead mb-3">Sync is off by default, so restarting will not change your mod set. No surprises mid-session.</p>
-      <p class="muted-copy mb-3">To update once, run the bundled script from the server folder. On Linux that is <code>PACKWIZ_SIDE=server bash tools/update.sh</code>. On Windows it is <code>.\tools\update.ps1 -PackwizSide server</code>.</p>
+      <p class="muted-copy mb-3">To update once, run the bundled script from the server folder. On Linux that is <code>PACKWIZ_SIDE=server bash tools/update.sh</code>. On Windows it is <code>powershell -ExecutionPolicy Bypass -File .\tools\update.ps1 -PackwizSide server</code>.</p>
       <div class="thunder-callout">
         <p class="mb-0">To sync on every start instead, set <code>PACKWIZ_AUTO_UPDATE=true</code>, or switch <strong>Auto Update</strong> on in your panel. Players update separately: they download the new <code>.mrpack</code> and use <strong>Update from file</strong>.</p>
       </div>

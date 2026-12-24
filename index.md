@@ -12,8 +12,7 @@ description: Thunder is a Forge modpack for playing with your mates. Tech, magic
       <p class="hero-copy mb-0">
         A modpack for playing with your mates. Build daft factories, sling
         spells, make lovely bases, and wander off into a world that feels worth
-        exploring. <span data-mod-count>130</span> mods, all tested, all
-        stable.
+        exploring. <span data-mod-count>130</span> mods.
       </p>
       <div class="d-flex flex-column flex-sm-row gap-3 mt-4">
         <a class="btn thunder-btn thunder-btn-primary btn-lg" data-download-link href="{{ site.pack_repo_url }}/releases/latest/download/{{ site.release_asset_name }}">Download latest</a>

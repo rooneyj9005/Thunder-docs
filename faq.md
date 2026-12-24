@@ -65,7 +65,7 @@ description: Frequently asked questions about Thunder, including RAM, updates, m
           <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq-update" aria-expanded="false" aria-controls="faq-update">How do I update to a new version?</button>
         </h2>
         <div id="faq-update" class="accordion-collapse collapse" aria-labelledby="faq-heading-update" data-bs-parent="#faqAccordion">
-          <div class="accordion-body">For client installs, the easiest route is to download the new <code>.mrpack</code> and use <strong>Update from file</strong> in Prism Launcher. For servers, run <code>PACKWIZ_SIDE=server bash tools/update.sh</code> on Linux or <code>.\tools\update.ps1 -PackwizSide server</code> on Windows, or set <code>PACKWIZ_AUTO_UPDATE=true</code> to sync on every start.</div>
+          <div class="accordion-body">For client installs, the easiest route is to download the new <code>.mrpack</code> and use <strong>Update from file</strong> in Prism Launcher. For servers, run <code>PACKWIZ_SIDE=server bash tools/update.sh</code> on Linux or <code>powershell -ExecutionPolicy Bypass -File .\tools\update.ps1 -PackwizSide server</code> on Windows, or set <code>PACKWIZ_AUTO_UPDATE=true</code> to sync on every start.</div>
         </div>
       </div>
 

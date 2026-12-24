@@ -35,6 +35,7 @@ bundle lock --add-platform x86_64-linux
 - `assets/site.css` layers the Thunder styling over the Bootstrap base.
 - `assets/site.js` fills in the release note, the version status, and the mod counts.
 - `index.md`, `install.md`, `server.md`, `features.md`, and `faq.md` are the content pages.
+- `404.md` is the not-found page, with a download button of its own.
 
 ## Contributor Notes
 
